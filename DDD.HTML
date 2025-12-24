@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Boutique Luxe | Commande WhatsApp</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+:root{
+  --noir:#0b0b0b;
+  --or:#d4af37;
+  --gris:#1a1a1a;
+}
+
+body{
+  background:var(--noir);
+  color:white;
+}
+
+/* ===== NAVBAR ===== */
+nav{
+  background:black;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo img{
+  width:45px;
+  height:45px;
+  border-radius:50%;
+}
+
+.logo h1{
+  color:var(--or);
+}
+
+nav ul{
+  display:flex;
+  gap:25px;
+  list-style:none;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  font-weight:bold;
+}
+
+nav a:hover{color:var(--or);}
+
+/* ===== SECTIONS ===== */
+section{
+  display:none;
+  padding:60px 40px;
+  min-height:90vh;
+}
+
+section.active{display:block}
+
+/* ===== BANNIERE ===== */
+.banner{
+  background:
+     linear-gradient(rgba(14, 0, 0, 0.6),rgba(27, 12, 12, 0.6)),
+url("https://images.unsplash.com/photo-1521334884684-d80222895322");
+  background-size:cover;
+  background-position:center;
+  border-radius:20px;
+  padding:100px 40px;
+  text-align:center;
+  margin-bottom:60px;
+}
+
+.banner h2{
+  font-size:45px;
+  color:var(--or);
+}
+
+.banner p{
+  margin:20px 0;
+  font-size:20px;
+  color:#ddd;
+}
+
+.banner button{
+  background:var(--or);
+  border:none;
+  padding:15px 30px;
+  font-size:18px;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+/* ===== PRODUITS ===== */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:30px;
+}
+
+.card{
+  background:var(--gris);
+  border-radius:18px;
+  padding:18px;
+  text-align:center;
+  box-shadow:0 10px 25px rgba(0,0,0,.6);
+}
+
+.card img{
+  width:100%;
+  height:230px;
+  object-fit:cover;
+  border-radius:14px;
+}
+
+.card h3{
+  margin-top:15px;
+}
+
+.card p{
+  color:#aaa;
+  font-size:14px;
+}
+
+.price{
+  color:var(--or);
+  font-size:20px;
+  margin:10px 0;
+}
+
+.card button{
+  background:var(--or);
+  border:none;
+  padding:12px 22px;
+  border-radius:25px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.card button:hover{
+  background:white;
+}
+
+/* ===== A PROPOS ===== */
+.about{
+  max-width:900px;
+  margin:auto;
+  text-align:center;
+}
+
+.about h2{
+  font-size:38px;
+  color:var(--or);
+  margin-bottom:20px;
+}
+
+.about p{
+  font-size:18px;
+  line-height:1.8;
+  color:#ddd;
+}
+
+/* ===== CONTACT ===== */
+.contact{
+  max-width:500px;
+  margin:auto;
+  background:var(--gris);
+  padding:35px;
+  border-radius:18px;
+}
+
+.contact h2{
+  text-align:center;
+  color:var(--or);
+  margin-bottom:20px;
+}
+
+.contact input,.contact textarea{
+  width:100%;
+  padding:12px;
+  margin-bottom:15px;
+  border:none;
+  border-radius:8px;
+}
+
+.contact button{
+  width:100%;
+  padding:15px;
+  background:var(--or);
+  border:none;
+  font-weight:bold;
+}
+
+/* ===== FOOTER ===== */
+footer{
+  background:black;
+  text-align:center;
+  padding:20px;
+  color:#777;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="logo">
+    <img src="LOGO.jpg">
+    <h1>ONE STORE</h1>
+  </div>
+  <ul>
+    <li><a href="#" onclick="show('home')">Accueil</a></li>
+    <li><a href="#" onclick="show('about')">À propos</a></li>
+    <li><a href="#" onclick="show('contact')">Contact</a></li>
+  </ul>
+</nav>
+
+<section id="home" class="active">
+
+  <!-- BANNIERE -->
+  <div class="banner">
+    <h2>Collection Premium 2025</h2>
+    <p>Produits de qualité – Commande rapide via WhatsApp</p>
+    <button onclick="show('contact')">Nous contacter</button>
+  </div>
+
+  <!-- PRODUITS -->
+  <div class="products">
+
+    <!-- PRODUIT -->
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+      <h3>Vêtement Luxe</h3>
+      <p>Qualité supérieure</p>
+      <div class="price">18 000 FCFA</div>
+      <button onclick="order('Vêtement Luxe',18000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb">
+      <h3>Chaussures Premium</h3>
+      <p>Style moderne</p>
+      <div class="price">32 000 FCFA</div>
+      <button onclick="order('Chaussures Premium',32000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f">
+      <h3>Montre Élégante</h3>
+      <p>Design luxe</p>
+      <div class="price">45 000 FCFA</div>
+      <button onclick="order('Montre Élégante',45000)">Commander</button>
+    </div>
+
+    <div class="card">
+     <img src="LOGO.jpg">
+      <h3>Sac Haut de gamme</h3>
+      <p>Durable & chic</p>
+      <div class="price">28 000 FCFA</div>
+      <button onclick="order('Sac Haut de gamme',28000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+      <h3>Baskets Tendance</h3>
+      <p>Confort ultime</p>
+      <div class="price">22 000 FCFA</div>
+      <button onclick="order('Baskets Tendance',22000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+      <h3>Accessoires Mode</h3>
+      <p>Style affirmé</p>
+      <div class="price">10 000 FCFA</div>
+      <button onclick="order('Accessoires Mode',10000)">Commander</button>
+    </div>
+
+     <div class="card">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+      <h3>Vêtement Luxe</h3>
+      <p>Qualité supérieure</p>
+      <div class="price">18 000 FCFA</div>
+      <button onclick="order('Vêtement Luxe',18000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb">
+      <h3>Chaussures Premium</h3>
+      <p>Style moderne</p>
+      <div class="price">32 000 FCFA</div>
+      <button onclick="order('Chaussures Premium',32000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f">
+      <h3>Montre Élégante</h3>
+      <p>Design luxe</p>
+      <div class="price">45 000 FCFA</div>
+      <button onclick="order('Montre Élégante',45000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1593032465171-8a55f31d9c07">
+      <h3>Sac Haut de gamme</h3>
+      <p>Durable & chic</p>
+      <div class="price">28 000 FCFA</div>
+      <button onclick="order('Sac Haut de gamme',28000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+      <h3>Baskets Tendance</h3>
+      <p>Confort ultime</p>
+      <div class="price">22 000 FCFA</div>
+      <button onclick="order('Baskets Tendance',22000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+      <h3>Accessoires Mode</h3>
+      <p>Style affirmé</p>
+      <div class="price">10 000 FCFA</div>
+      <button onclick="order('Accessoires Mode',10000)">Commander</button>
+    </div>
+
+     <div class="card">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+      <h3>Vêtement Luxe</h3>
+      <p>Qualité supérieure</p>
+      <div class="price">18 000 FCFA</div>
+      <button onclick="order('Vêtement Luxe',18000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb">
+      <h3>Chaussures Premium</h3>
+      <p>Style moderne</p>
+      <div class="price">32 000 FCFA</div>
+      <button onclick="order('Chaussures Premium',32000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f">
+      <h3>Montre Élégante</h3>
+      <p>Design luxe</p>
+      <div class="price">45 000 FCFA</div>
+      <button onclick="order('Montre Élégante',45000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1593032465171-8a55f31d9c07">
+      <h3>Sac Haut de gamme</h3>
+      <p>Durable & chic</p>
+      <div class="price">28 000 FCFA</div>
+      <button onclick="order('Sac Haut de gamme',28000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+      <h3>Baskets Tendance</h3>
+      <p>Confort ultime</p>
+      <div class="price">22 000 FCFA</div>
+      <button onclick="order('Baskets Tendance',22000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+      <h3>Accessoires Mode</h3>
+      <p>Style affirmé</p>
+      <div class="price">10 000 FCFA</div>
+      <button onclick="order('Accessoires Mode',10000)">Commander</button>
+    </div>
+
+     <div class="card">
+      <img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f">
+      <h3>Vêtement Luxe</h3>
+      <p>Qualité supérieure</p>
+      <div class="price">18 000 FCFA</div>
+      <button onclick="order('Vêtement Luxe',18000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1503341455253-b2e723bb3dbb">
+      <h3>Chaussures Premium</h3>
+      <p>Style moderne</p>
+      <div class="price">32 000 FCFA</div>
+      <button onclick="order('Chaussures Premium',32000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f">
+      <h3>Montre Élégante</h3>
+      <p>Design luxe</p>
+      <div class="price">45 000 FCFA</div>
+      <button onclick="order('Montre Élégante',45000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1593032465171-8a55f31d9c07">
+      <h3>Sac Haut de gamme</h3>
+      <p>Durable & chic</p>
+      <div class="price">28 000 FCFA</div>
+      <button onclick="order('Sac Haut de gamme',28000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff">
+      <h3>Baskets Tendance</h3>
+      <p>Confort ultime</p>
+      <div class="price">22 000 FCFA</div>
+      <button onclick="order('Baskets Tendance',22000)">Commander</button>
+    </div>
+
+    <div class="card">
+      <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30">
+      <h3>Accessoires Mode</h3>
+      <p>Style affirmé</p>
+      <div class="price">10 000 FCFA</div>
+      <button onclick="order('Accessoires Mode',10000)">Commander</button>
+    </div>
+
+
+  </div>
+</section>
+
+<section id="about">
+  <div class="about">
+    <h2>À propos</h2>
+    <p>
+      Notre boutique propose des produits premium adaptés au marché africain.
+      Nous facilitons la commande via WhatsApp pour une expérience rapide,
+      simple et sécurisée.
+    </p>
+  <div class="banner">
+    <h2>Collection Premium 2025</h2>
+    <p>Produits de qualité </p>
+ 
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2>Contact</h2>
+    <input type="text" placeholder="Votre nom">
+    <input type="email" placeholder="Votre email">
+    <textarea rows="4" placeholder="Votre message"></textarea>
+    <button onclick="contact()">Envoyer sur WhatsApp</button>
+  </div>
+</section>
+
+<footer>
+  © 2025 - Boutique BURKINABE
+</footer>
+
+<script>
+function show(id){
+  document.querySelectorAll("section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+function order(product,price){
+  let phone="22605042454"; // 🔁 ton numéro
+  let msg=`Bonjour, je souhaite commander : ${product} (${price} FCFA)`;
+  window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`);
+}
+
+function contact(){
+  let phone="22605042454";
+  window.open(`https://wa.me/${phone}?text=Bonjour, je souhaite des informations`);
+}
+</script>
+
+</body>
+</html>
